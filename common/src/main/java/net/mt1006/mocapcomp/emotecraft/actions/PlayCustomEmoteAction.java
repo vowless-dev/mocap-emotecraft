@@ -50,7 +50,7 @@ public class PlayCustomEmoteAction implements MocapAction
 		try
 		{
 			return new PlayCustomEmoteAction(data, UniversalEmoteSerializer.readData(new ByteArrayInputStream(data), FILE_NAME)
-					.values().stream().findFirst().orElse(null));
+					.stream().findFirst().orElse(null));
 		}
 		catch (Exception e)
 		{
