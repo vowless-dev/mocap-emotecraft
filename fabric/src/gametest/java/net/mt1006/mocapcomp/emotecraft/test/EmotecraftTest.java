@@ -1,12 +1,12 @@
 package net.mt1006.mocapcomp.emotecraft.test;
 
-import com.zigythebird.playeranimcore.animation.Animation;
+import dev.kosmx.playerAnim.core.data.KeyframeAnimation;
 import io.github.kosmx.emotes.api.events.client.ClientEmoteAPI;
 import io.github.kosmx.emotes.api.events.client.ClientEmoteEvents;
 import io.github.kosmx.emotes.server.serializer.UniversalEmoteSerializer;
-import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
-import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
-import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.mt1006.mocapcomp.emotecraft.test.harness.FabricClientGameTest;
+import net.mt1006.mocapcomp.emotecraft.test.harness.ClientGameTestContext;
+import net.mt1006.mocapcomp.emotecraft.test.harness.TestSingleplayerContext;
 
 import java.util.List;
 import java.util.UUID;
@@ -20,19 +20,19 @@ public class EmotecraftTest implements FabricClientGameTest
 	@Override public void runTest(ClientGameTestContext ctx)
 	{
 		ctx.runOnClient((minecraft) -> minecraft.options.pauseOnLostFocus = false);
-		ClientEmoteEvents.EMOTE_PLAY.register((animation, tick, player) -> events.add(player + " plays " + animation.uuid()));
+		ClientEmoteEvents.EMOTE_PLAY.register((animation, player) -> events.add(player + " plays " + animation.getUuid()));
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getClientWorld().waitForChunksRender();
+			ctx.waitTicks(100);
 			ctx.waitTicks(40);
 			UUID self = ctx.computeOnClient((minecraft) -> minecraft.player.getUUID());
-			Animation emote = ctx.computeOnClient((minecraft) -> ClientEmoteAPI.clientEmoteList().stream().findFirst().orElseThrow());
-			System.out.println("EC: emote " + emote.uuid() + ", known by the server: " + (UniversalEmoteSerializer.getEmote(emote.uuid()) != null));
+			KeyframeAnimation emote = ctx.computeOnClient((minecraft) -> ClientEmoteAPI.clientEmoteList().stream().findFirst().orElseThrow());
+			System.out.println("EC: emote " + emote.getUuid() + ", known by the server: " + (UniversalEmoteSerializer.getEmote(emote.getUuid()) != null));
 
 			for (boolean known : new boolean[] {false, true})
 			{
-				if (known) { UniversalEmoteSerializer.SERVER_EMOTES.put(emote.uuid(), emote); }
-				else { UniversalEmoteSerializer.SERVER_EMOTES.remove(emote.uuid()); UniversalEmoteSerializer.HIDDEN_SERVER_EMOTES.remove(emote.uuid()); }
+				if (known) { UniversalEmoteSerializer.serverEmotes.put(emote.getUuid(), emote); }
+				else { UniversalEmoteSerializer.serverEmotes.remove(emote.getUuid()); UniversalEmoteSerializer.hiddenServerEmotes.remove(emote.getUuid()); }
 				String name = known ? "server_emote" : "custom_emote";
 
 				command(ctx, world, "mocap settings recording start_instantly true");
@@ -52,7 +52,7 @@ public class EmotecraftTest implements FabricClientGameTest
 				command(ctx, world, "mocap playback start " + name);
 				ctx.waitTicks(20);
 				System.out.println("EC: " + name + " " + events + ", player is " + self);
-				check(events.stream().anyMatch((e) -> !e.startsWith(self.toString()) && e.endsWith(emote.uuid().toString())), "actor should play " + name + ", got " + events);
+				check(events.stream().anyMatch((e) -> !e.startsWith(self.toString()) && e.endsWith(emote.getUuid().toString())), "actor should play " + name + ", got " + events);
 				ctx.takeScreenshot(name);
 				command(ctx, world, "mocap playback stop_all");
 				ctx.waitTicks(5);
@@ -63,7 +63,8 @@ public class EmotecraftTest implements FabricClientGameTest
 
 	private static void command(ClientGameTestContext ctx, TestSingleplayerContext world, String command)
 	{
-		world.getServer().runCommand("execute as @a[limit=1] at @s run " + command);
+		world.getServer().runOnServer((server) -> server.getCommands().performPrefixedCommand(
+				server.createCommandSourceStack(), "execute as @a[limit=1] at @s run " + command));
 		ctx.waitTick();
 	}
 

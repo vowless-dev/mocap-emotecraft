@@ -1,6 +1,7 @@
 package net.mt1006.mocapcomp.emotecraft.actions;
 
-import com.zigythebird.playeranimcore.animation.Animation;
+import dev.kosmx.playerAnim.core.data.AnimationFormat;
+import dev.kosmx.playerAnim.core.data.KeyframeAnimation;
 import io.github.kosmx.emotes.server.serializer.UniversalEmoteSerializer;
 import net.minecraft.server.level.ServerPlayer;
 import net.mt1006.mocap.api.v1.extension.MocapRecordingData;
@@ -17,21 +18,21 @@ public class PlayCustomEmoteAction implements MocapAction
 {
 	private static final String FILE_NAME = "emote.emotecraft"; // binary format of Emotecraft
 	private final byte[] data;
-	private final @Nullable Animation animation;
+	private final @Nullable KeyframeAnimation animation;
 
-	private PlayCustomEmoteAction(byte[] data, @Nullable Animation animation)
+	private PlayCustomEmoteAction(byte[] data, @Nullable KeyframeAnimation animation)
 	{
 		this.data = data;
 		this.animation = animation;
 	}
 
 	/** Returns null if this emote can't be saved. */
-	public static @Nullable PlayCustomEmoteAction create(Animation animation)
+	public static @Nullable PlayCustomEmoteAction create(KeyframeAnimation animation)
 	{
 		try
 		{
 			ByteArrayOutputStream stream = new ByteArrayOutputStream();
-			UniversalEmoteSerializer.writeKeyframeAnimation(stream, animation, FILE_NAME);
+			UniversalEmoteSerializer.writeKeyframeAnimation(stream, animation, AnimationFormat.BINARY);
 			return new PlayCustomEmoteAction(stream.toByteArray(), animation);
 		}
 		catch (Exception e)
@@ -50,7 +51,7 @@ public class PlayCustomEmoteAction implements MocapAction
 		try
 		{
 			return new PlayCustomEmoteAction(data, UniversalEmoteSerializer.readData(new ByteArrayInputStream(data), FILE_NAME)
-					.values().stream().findFirst().orElse(null));
+					.stream().findFirst().orElse(null));
 		}
 		catch (Exception e)
 		{

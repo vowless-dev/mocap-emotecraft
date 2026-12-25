@@ -21,7 +21,7 @@ loom
 	mixin.useLegacyMixinAp = false
 }
 
-// Real client test, run with "gradlew :fabric:runClientGameTest"
+// Client test, there is no official tool for it in this version, so a simple replacement from Mocap Plus is used
 fabricApi
 {
 	configureTests
