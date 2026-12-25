@@ -1,18 +1,19 @@
 plugins
 {
-	id "net.fabricmc.fabric-loom" version "${fabric_loom_version}"
+	id "net.fabricmc.fabric-loom-remap" version "${fabric_loom_version}"
 }
 
 dependencies
 {
 	minecraft "com.mojang:minecraft:${minecraft_version}"
+	mappings loom.officialMojangMappings()
 
-	implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 
 	// Mocap Plus, Emotecraft and Player Animation Library, see README
-	implementation fileTree(dir: rootProject.file("libs/fabric"), include: "*.jar")
-	compileOnly fileTree(dir: rootProject.file("libs/nested"), include: "*.jar") // library from inside of Player Animation Library
+	modImplementation fileTree(dir: rootProject.file("libs/fabric"), include: "*.jar")
+	modImplementation fileTree(dir: rootProject.file("libs/nested"), include: "*.jar") // library from inside of Player Animation Library
 }
 
 loom

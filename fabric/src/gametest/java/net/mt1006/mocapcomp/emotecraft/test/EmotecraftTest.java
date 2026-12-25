@@ -23,7 +23,7 @@ public class EmotecraftTest implements FabricClientGameTest
 		ClientEmoteEvents.EMOTE_PLAY.register((animation, tick, player) -> events.add(player + " plays " + animation.uuid()));
 		try (TestSingleplayerContext world = ctx.worldBuilder().adjustSettings((state) -> state.setAllowCommands(true)).create())
 		{
-			world.getConnection().waitForChunksRender();
+			world.getClientWorld().waitForChunksRender();
 			ctx.waitTicks(40);
 			UUID self = ctx.computeOnClient((minecraft) -> minecraft.player.getUUID());
 			Animation emote = ctx.computeOnClient((minecraft) -> ClientEmoteAPI.clientEmoteList().stream().findFirst().orElseThrow());
