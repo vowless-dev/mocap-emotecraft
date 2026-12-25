@@ -1,10 +1,10 @@
 # Mocap Plus - Emotecraft
 
-Lets you record [Emotecraft](https://modrinth.com/plugin/emotecraft) emotes, including your own custom ones.
+Makes [Emotecraft](https://modrinth.com/plugin/emotecraft) emotes show up in mocap recordings. Custom emotes work too.
 
-Made for [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod), the original [Motion Capture](https://modrinth.com/mod/motion-capture) (1.4-alpha-10) should work too. Goes on the server, or just in your mods folder for singleplayer.
+Needs [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod). Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10. Only needed on the server.
 
-This is a fork of the [compatibility layer](https://github.com/mt1006/mc-mocap-ec-comp) by mt1006 and LOUDO with 26.x support and custom emotes. Use one or the other, not both. Recordings from theirs work here.
+Fork of the [compatibility layer](https://github.com/mt1006/mc-mocap-ec-comp) by mt1006 and LOUDO. Don't install both.
 
 ![](https://raw.githubusercontent.com/mt1006/mc-mocap-ec-comp/_common/screenshots/example1.png)
 
