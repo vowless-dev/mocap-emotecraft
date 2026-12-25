@@ -39,3 +39,5 @@ classes/
 common/mocap-fabric.jar
 fabric/mocap-fabric.jar
 neoforge/mocap-neoforge.jar
+
+libs/

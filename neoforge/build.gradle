@@ -3,41 +3,26 @@ plugins
 	id "net.neoforged.moddev" version "${neoforge_moddev_version}"
 }
 
-repositories
-{
-	maven { url = "https://maven.kosmx.dev/" }
-	maven { url = "https://repo.redlance.org/public/" }
-	maven { url = "https://api.modrinth.com/maven/" }
-}
-
 neoForge
 {
 	version = neoforge_version
-	parchment
-	{
-		minecraftVersion = parchment_minecraft
-		mappingsVersion = parchment_version
-	}
 
 	runs
 	{
 		client { client() }
 		server { server() }
-	}
-
-	dependencies
-	{
-		implementation("io.github.kosmx.emotes:emotesNeo:${emotecraft_version}")
-		{
-			exclude group: "com.google.guava", module: "guava"
-			exclude group: "net.fabricmc", module: "fabric-loader"
-		}
-		implementation "maven.modrinth:motion-capture:${mocap_version}-neoforge-${minecraft_version}"
-		//implementation files("mocap-neoforge.jar")
+		gameTestServer { type = "gameTestServer" }
 	}
 
 	mods
 	{
 		"${mod_id}" { sourceSet sourceSets.main }
 	}
+}
+
+dependencies
+{
+	// Mocap Plus, Emotecraft and Player Animation Library, see README
+	implementation fileTree(dir: rootProject.file("libs/neoforge"), include: "*.jar")
+	compileOnly fileTree(dir: rootProject.file("libs/nested"), include: "*.jar") // library from inside of Player Animation Library
 }
