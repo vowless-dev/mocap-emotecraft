@@ -41,7 +41,7 @@ public class EmotecraftTest implements FabricClientGameTest
 				boolean started = ctx.computeOnClient((minecraft) -> ClientEmoteAPI.playEmote(emote));
 				check(started, "emote should start");
 				ctx.waitTicks(30);
-				ctx.runOnClient((minecraft) -> ClientEmoteAPI.stopEmote());
+				ctx.runOnClient((minecraft) -> ClientEmoteAPI.playEmote(null));
 				ctx.waitTicks(10);
 				command(ctx, world, "mocap recording stop");
 				command(ctx, world, "mocap recording save " + name);
