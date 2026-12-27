@@ -1,10 +1,17 @@
 # Mocap Plus - Emotecraft
 
-Makes [Emotecraft](https://modrinth.com/plugin/emotecraft) emotes show up in mocap recordings. Custom emotes work too.
+Makes [Emotecraft](https://modrinth.com/plugin/emotecraft) emotes show up in mocap recordings. Your own emotes work too.
 
-Needs [Mocap Plus](https://github.com/vowless-dev/mc-mocap-mod). Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10. Only needed on the server.
+**How to use it**
+1. Install [Mocap Plus](https://modrinth.com/mod/mocap-plus), Emotecraft and this addon
+2. Record with `/mocap record <name>` and stop with `/mocap stop`
+3. Play it with `/mocap play <name>`
 
-Fork of the [compatibility layer](https://github.com/mt1006/mc-mocap-ec-comp) by mt1006 and LOUDO. Don't install both.
+Only the server needs this addon. Recordings from before you installed it need to be redone.
+
+Fork of the [compatibility layer](https://modrinth.com/mod/mocap-ec-comp-layer) by mt1006 and LOUDO. Don't install both.
+
+Might also work with the original [Motion Capture](https://modrinth.com/mod/motion-capture) 1.4-alpha-10.
 
 ![](https://raw.githubusercontent.com/mt1006/mc-mocap-ec-comp/_common/screenshots/example1.png)
 
